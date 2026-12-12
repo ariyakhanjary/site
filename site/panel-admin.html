@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Client panel – admin tool</title>
+<style>
+:root{--bg:#050505;--ink:#ebe7e0;--mute:#9a958b;--line:rgba(235,231,224,.18)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Helvetica Neue',Arial,sans-serif;padding:24px clamp(16px,4vw,48px) 80px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1rem;margin:30px 0 10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}p.s{color:var(--mute);margin:0 0 20px;max-width:720px}
+input,select,textarea{background:#0d0d0d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;width:100%}
+button{background:var(--ink);color:#050505;border:0;border-radius:99px;padding:10px 18px;font:600 .85rem inherit;cursor:pointer}button.g{background:none;color:var(--ink);border:1px solid var(--line)}
+.r{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}.r label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.sh{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 18px}.tw{overflow-x:auto}table{border-collapse:collapse;min-width:1100px;width:100%}td{padding:4px}th{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.ok{color:#6fcf97}.er{color:#e0735a}
+</style></head><body>
+<h1>Client panel – admin tool</h1>
+<p class="s">Works offline in your browser; nothing is uploaded. Fill in one client, press <b>Save clients.json</b>, then upload that file next to index.html. Each client is encrypted with their own access code, so only they can open their data.</p>
+<h2>1 · Existing file (optional)</h2>
+<div class="bar"><input type="file" id="ex" accept=".json" style="max-width:320px"><button class="g" id="open">Open this client for editing</button></div>
+<h2>2 · Client</h2>
+<div class="r"><div><label>Client ID (lowercase, no spaces)</label><input id="cid" placeholder="jahantab"></div>
+<div><label>Access code</label><input id="code" placeholder="press Generate"></div><div style="align-self:end"><button class="g" id="gen">Generate strong code</button></div></div>
+<div class="r"><div><label>Client name</label><input id="cname" placeholder="Mr. Jahantab"></div><div><label>Company</label><input id="ccomp"></div><div><label>Updated</label><input id="cupd" type="date"></div></div>
+<h2>3 · Shipments &amp; pallets</h2><div id="ships"></div><button class="g" id="addS">+ Add shipment</button>
+<h2>4 · Save</h2><div class="bar"><button id="save">Save clients.json</button></div><div id="msg"></div>
+<script>
+var $=function(i){return document.getElementById(i)},COLS=[['no','Pallet'],['stone','Stone'],['code','Code'],['finish','Finish'],['size','Size'],['thick','Thick.'],['pcs','Pieces'],['m2','m²'],['kg','kg'],['crate','Crate'],['status','Status'],['img','Photo path'],['notes','Notes']],list=[];
+function pr(){return {no:'',stone:'',code:'',finish:'',size:'',thick:'',pcs:'',m2:'',kg:'',crate:'',status:'',img:'',notes:''}}
+function addP(tb,p){p=p||pr();var tr=document.createElement('tr');tr.innerHTML=COLS.map(function(c){return '<td><input data-k="'+c[0]+'" value="'+String(p[c[0]]==null?'':p[c[0]]).replace(/"/g,'&quot;')+'"></td>'}).join('')+'<td><button class="g" type="button" onclick="this.closest(\'tr\').remove()">×</button></td>';tb.appendChild(tr)}
+function addS(s){s=s||{title:'',origin:'Isfahan, Iran',dest:'',container:'',eta:'',progress:'',pallets:[pr()]};var d=document.createElement('div');d.className='sh';
+ d.innerHTML='<div class="r">'+[['title','Shipment title'],['origin','Origin (e.g. Isfahan, Iran)'],['dest','Destination (e.g. Hamburg, Germany)'],['container','Container no.'],['eta','ETA (e.g. 18 Jan 2027)'],['progress','Progress % (0-100)']].map(function(f){return '<div><label>'+f[1]+'</label><input data-s="'+f[0]+'" value="'+String(s[f[0]]||'').replace(/"/g,'&quot;')+'"></div>'}).join('')+'</div><div class="tw"><table><thead><tr>'+COLS.map(function(c){return '<th>'+c[1]+'</th>'}).join('')+'<th></th></tr></thead><tbody></tbody></table></div><div class="bar"><button class="g" type="button">+ Add pallet</button><button class="g" type="button">Remove shipment</button></div>';
+ var tb=d.querySelector('tbody');(s.pallets||[]).forEach(function(p){addP(tb,p)});var b=d.querySelectorAll('.bar button');b[0].onclick=function(){addP(tb)};b[1].onclick=function(){d.remove()};$('ships').appendChild(d)}
+function model(){var m={name:$('cname').value,company:$('ccomp').value,updated:$('cupd').value,shipments:[]};
+ document.querySelectorAll('.sh').forEach(function(d){var s={pallets:[]};d.querySelectorAll('[data-s]').forEach(function(i){s[i.dataset.s]=i.dataset.s==='progress'&&i.value!==''?+i.value:i.value});
+  d.querySelectorAll('tbody tr').forEach(function(tr){var p={};tr.querySelectorAll('[data-k]').forEach(function(i){p[i.dataset.k]=i.value});if(p.stone||p.no)s.pallets.push(p)});m.shipments.push(s)});return m}
+function fill(m){$('cname').value=m.name||'';$('ccomp').value=m.company||'';$('cupd').value=m.updated||'';$('ships').innerHTML='';(m.shipments||[]).forEach(addS)}
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}function tob(u){var s='';u.forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}
+async function key(code,salt,use){var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,[use])}
+function say(t,c){$('msg').innerHTML='<span class="'+c+'">'+t+'</span>'}
+function readEx(){var f=$('ex').files[0];return f?f.text().then(JSON.parse):Promise.resolve([])}
+$('gen').onclick=function(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',u=crypto.getRandomValues(new Uint8Array(20)),s='';u.forEach(function(x,i){s+=a[x%a.length];if(i%5==4&&i<19)s+='-'});$('code').value=s};
+$('addS').onclick=function(){addS()};
+$('open').onclick=async function(){try{var l=await readEx(),c=l.find(function(x){return x.id===$('cid').value.trim().toLowerCase()});if(!c)return say('Client ID not found in that file.','er');
+ var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(c.iv)},await key($('code').value.trim(),b64(c.salt),'decrypt'),b64(c.ct));fill(JSON.parse(new TextDecoder().decode(pt)));say('Opened.','ok')}catch(e){say('Wrong code or file.','er')}};
+$('save').onclick=async function(){var id=$('cid').value.trim().toLowerCase(),code=$('code').value.trim();if(!/^[a-z0-9-]{3,}$/.test(id))return say('Client ID: lowercase letters, numbers or - only.','er');if(code.length<12)return say('Use an access code of at least 12 characters (press Generate).','er');
+ var l=await readEx(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},await key(code,salt,'encrypt'),new TextEncoder().encode(JSON.stringify(model())));
+ l=l.filter(function(x){return x.id!==id});l.push({id:id,salt:tob(salt),iv:tob(iv),ct:tob(new Uint8Array(ct))});
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(l,null,1)],{type:'application/json'}));a.download='clients.json';a.click();say('Saved. Send the client their ID and code separately (e.g. by phone or messenger).','ok')};
+addS();
+</script></body></html>
