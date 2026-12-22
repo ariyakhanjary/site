@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /clients.json
+Disallow: /clients.js
+
+Sitemap: https://ftjstone.com/sitemap.xml
