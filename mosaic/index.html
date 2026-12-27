@@ -2911,7 +2911,7 @@ function hide(){
 function route(){var m=/^#\/([a-z]+)$/.exec(location.hash);
   if(m&&m[1]==='panel'){window.__pnOpen&&window.__pnOpen();return}
   if(window.__pnClose&&window.__pnClose())return;
-  m?show(m[1]):hide()}
+  m?show(m[1]):show('mosaic')}
 addEventListener('hashchange',function(){window.__navd=true},true);
 addEventListener('hashchange',route);
 $('cpBack').addEventListener('click',function(){if(opened&&history.length>1){opened=0;history.back()}else{history.replaceState(null,'',location.pathname+location.search);hide()}});
@@ -4503,7 +4503,7 @@ header .bt .bn{display:block;width:auto;height:18px;overflow:hidden;shape-render
 </style>
 
 <script id="mosaic-route-init">
-(function(){function openCollection(){if(location.hash!=='#/mosaic')history.replaceState(null,'',location.pathname+location.search+'#/mosaic');window.dispatchEvent(new Event('hashchange'));}if(document.readyState==='complete')setTimeout(openCollection,80);else addEventListener('load',function(){setTimeout(openCollection,80)},{once:true});})();
+(function(){function openCollection(){window.dispatchEvent(new Event('hashchange'));}if(document.readyState==='complete')setTimeout(openCollection,80);else addEventListener('load',function(){setTimeout(openCollection,80)},{once:true});})();
 </script>
 </body>
 </html>
