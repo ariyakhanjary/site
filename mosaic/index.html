@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E60TMC3Z7M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E60TMC3Z7M');</script>
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1154,8 +1157,9 @@ if(window.CanvasRenderingContext2D)Object.defineProperty(CanvasRenderingContext2
 (function(){
 var h=document.documentElement,on=true;
 try{history.scrollRestoration='manual'}catch(e){}
-function stop(e){if(on&&e.cancelable)e.preventDefault()}
-function key(e){if(on&&/^(Arrow|Page|Home|End| )/.test(e.key))e.preventDefault()}
+function inCp(e){return e.target&&e.target.closest&&e.target.closest('.cp')} /* product pages scroll during the intro */
+function stop(e){if(on&&e.cancelable&&!inCp(e))e.preventDefault()}
+function key(e){if(on&&!document.querySelector('.cp.open')&&/^(Arrow|Page|Home|End| )/.test(e.key))e.preventDefault()}
 function top(){if(on&&scrollY)scrollTo({top:0,behavior:'instant'})}
 var o={passive:false,capture:true};
 addEventListener('touchmove',stop,o);addEventListener('wheel',stop,o);addEventListener('keydown',key,o);addEventListener('scroll',top,{passive:true});
