@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* clean URLs for product pages */
+window.CLEAN={mosaic:'/mosaic/',washbasin:'/washbasin/',slabs:'/slab/',slab:'/slab/'};
+(function(){function f(){var m=/^#\/(mosaic|washbasin|slabs?)\/?$/.exec(location.hash);if(!m)return;var u=CLEAN[m[1]];if(location.pathname===u)history.replaceState(null,'',u);else location.replace(u)}f();addEventListener('hashchange',f)})();</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E60TMC3Z7M"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E60TMC3Z7M');</script>
-<script>/* old #/mosaic and #/washbasin links go to the clean pages */
-(function(){function f(){var m=/^#\/(mosaic|washbasin)\/?$/.exec(location.hash);if(m&&/^\/(index\.html)?$/.test(location.pathname))location.replace('/'+m[1]+'/')}f();addEventListener('hashchange',f)})();</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1326,7 +1327,7 @@ document.addEventListener('load',function(e){var t=e.target;if(t.tagName!=='IMG'
     </form>
     <div class="ft-soc" id="ftSoc"></div>
     <div class="ft-cols ft-fade" style="--d:.7s">
-      <div><h4>Products</h4><a href="#/marble">Marble</a><a href="#/travertine">Travertine</a><a href="#/onyx">Onyx</a><a href="#/limestone">Limestone</a><a href="/mosaic/">Mosaic tile</a><a href="/washbasin/">Wash basin</a><a href="#/slabs">Slabs</a><a href="#/stair">Stair Edge Polishing</a></div>
+      <div><h4>Products</h4><a href="#/marble">Marble</a><a href="#/travertine">Travertine</a><a href="#/onyx">Onyx</a><a href="#/limestone">Limestone</a><a href="/mosaic/">Mosaic tile</a><a href="/washbasin/">Wash basin</a><a href="/slab/">Slabs</a><a href="#/stair">Stair Edge Polishing</a></div>
       <div><h4>Menu</h4><a href="#home">Home</a><a href="#projects">Projects</a><a href="#products">Products</a><a href="#/panel">Client Panel</a></div>
     </div>
     <div class="ft-mark" id="ftMark" aria-hidden="true">Farzaneh Tejarat</div>
@@ -2857,11 +2858,11 @@ function split(t){var k=0;return t.split(' ').map(function(w){return'<span class
 function src(c,n){return 'img/products/'+c[0]+'/'+code(c,n)+'.webp'}
 var h2=top.querySelector('h2');h2.setAttribute('aria-label',h2.textContent);h2.innerHTML=split(h2.textContent);
 C.forEach(function(c,i){
-  var a=d.createElement('a'),n=cnt[c[0]]||0;a.className='cl-card';a.href=(c[0]==='mosaic'||c[0]==='washbasin')?'/'+c[0]+'/':'#/'+c[0];a.style.setProperty('--c',c[2]);
+  var a=d.createElement('a'),n=cnt[c[0]]||0;a.className='cl-card';a.href=(CLEAN[c[0]]||'#/'+c[0]);a.style.setProperty('--c',c[2]);
   a.innerHTML='<img alt="'+c[1]+' collection" loading="lazy" decoding="async" src="img/collections/'+c[0]+'.webp" onerror="this.remove()"><span class="cl-n">'+pad(i+1,0)+'</span><span class="cl-go" aria-hidden="true">&rarr;</span><span class="cl-t"><b aria-label="'+c[1]+'">'+split(c[1])+'</b></span>';
   a.style.setProperty('--dl',(i%3)*.12+'s');
   grid.appendChild(a);
-  var t=d.createElement('a');t.href=(c[0]==='mosaic'||c[0]==='washbasin')?'/'+c[0]+'/':'#/'+c[0];t.innerHTML='<span class="n">'+pad(i+1,0)+'</span><span class="t">'+c[1]+'</span>'+(cnt[c[0]]?'<span class="c">'+cnt[c[0]]+'</span>':'');t.style.setProperty('--i',i);t.dataset.k=c[0];tabs.appendChild(t);
+  var t=d.createElement('a');t.href=(CLEAN[c[0]]||'#/'+c[0]);t.innerHTML='<span class="n">'+pad(i+1,0)+'</span><span class="t">'+c[1]+'</span>'+(cnt[c[0]]?'<span class="c">'+cnt[c[0]]+'</span>':'');t.style.setProperty('--i',i);t.dataset.k=c[0];tabs.appendChild(t);
 });
 var pend=[].slice.call(grid.children).concat([top]);
 function chk(){var vh=innerHeight*.94;pend=pend.filter(function(el){if(el.getBoundingClientRect().top<vh){el.classList.add('in');return false}return true});if(!pend.length){removeEventListener('scroll',chk);removeEventListener('resize',chk)}}
@@ -3638,7 +3639,7 @@ function item(id,t,c){return d.getElementById(id)?'<a class="'+c+'" href="#'+id+
 function build(){
   n=0;var main=item('home','Home','big')+item('projects','Projects','big')+item('products','Products','big')+item('contact','Contact Us','big');
   mm.innerHTML=main+'<a class="big" href="#/panel" style="--i:'+(n++)+'"><span>Client Panel</span></a>';
-  var pr=(window.CATS||[]).map(function(c){var u=(c[0]==='mosaic'||c[0]==='washbasin')?'/'+c[0]+'/':'#/'+c[0];return '<a class="sm" href="'+u+'" style="--i:'+(n++)+'"><span>'+c[1]+'</span></a>'}).join('');
+  var pr=(window.CATS||[]).map(function(c){var u=(CLEAN[c[0]]||'#/'+c[0]);return '<a class="sm" href="'+u+'" style="--i:'+(n++)+'"><span>'+c[1]+'</span></a>'}).join('');
   mm.innerHTML+='<div class="mm-pr">'+pr+'</div>';
 }
 function open(v){
