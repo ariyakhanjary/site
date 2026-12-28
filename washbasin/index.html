@@ -302,7 +302,7 @@ a:focus:not(:focus-visible){outline:none}
 .finish span:hover,.finish span.on{color:var(--ink)}
 .finish span.on::after{content:"";display:inline-block;width:5px;height:5px;margin-left:10px;border-radius:50%;background:var(--ember);vertical-align:middle}
 /* ===== marble chapter: a single slab (title, turning, close up), then onyx ===== */
-.mbx{position:relative;z-index:3;height:400vh;height:400lvh;background:var(--bg)}
+.mbx{position:relative;z-index:3;height:270vh;height:270lvh;background:var(--bg)}
 #mbK{perspective:1500px;perspective-origin:50% 45%}
 .mh-glow{position:absolute;left:50%;top:0;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(196,214,255,.17),rgba(140,170,255,.05) 55%,rgba(0,0,0,0));opacity:0;will-change:opacity,transform}
 .mh-slab{--lit:0;position:absolute;left:50%;top:50%;z-index:1;transform-style:preserve-3d;will-change:transform;pointer-events:none;opacity:0}
@@ -1834,7 +1834,7 @@ var MB_SLAB_EDGE='';
       reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!slab)return;
   /* the section is 400vh tall: 3 screens of scrolling while the stage is pinned */
-  var SPAN=3,Z=1.85,DEG=Math.PI/180;
+  var SPAN=1.7,Z=1,DEG=Math.PI/180; /* no close-up: the slab turns once and the chapter ends */
   function cl(x,a,b){return x<a?a:x>b?b:x}
   function seg(p,a,b){return cl((p-a)/(b-a),0,1)}
   function lerp(a,b,t){return a+(b-a)*t}
@@ -1888,7 +1888,7 @@ var MB_SLAB_EDGE='';
 
   /* ---- one frame ---- */
   function render(t,u){
-    var E=so(seg(u,-.8,0)),q2=seg(u,.25,1.45),zz=so(seg(u,1.55,2.55)),turn=so(seg(q2,0,.88)),bell=Math.sin(q2*Math.PI);
+    var E=so(seg(u,-.8,0)),q2=seg(u,.25,1.45),zz=0,turn=so(seg(q2,0,.88)),bell=Math.sin(q2*Math.PI);
     /* arrives lying back and edge-on, swings up to a three-quarter view, turns once, ends face-on, then pushes in */
     var yaw=lerp(-95,-34,E)+394*turn-8*zz,
         pitch=lerp(62,16,E)*(1-so(seg(q2,.25,1)))+5*zz,
