@@ -2546,7 +2546,7 @@ if(ok){P.slab=prog(VS_MESH,FS_SLAB);P.floor=prog(VS_MESH,FS_FLOOR);P.bg=prog(VS_
        or a data URI. Leave '' to show a placeholder texture. <<< */
 /* Collections (Marble, Travertine...): how many photos each has. Each frame has a code: MA0001.. (marble), TR0001.. (travertine), ON0001.. (onyx), LI0001.. (limestone), MO0001.. (mosaic), WA0001.. (washbasin). Photo file = code.webp, e.g. img/products/marble/MA0001.webp (optional cover: cover.webp) */
 /* Footer / contact. Social links: full address (https://...) ; for WhatsApp you can write just the number, e.g. '989121234567'. Empty = icon shown dimmed. */
-var SOCIAL={instagram:'https://www.instagram.com/farzanehtejarat.co/',linkedin:'',whatsapp:'989128334048',stonecontact:''};
+var SOCIAL={instagram:'https://www.instagram.com/farzanehtejarat.co/',linkedin:'https://www.linkedin.com/in/ali-khanjari-491880201',whatsapp:'989128334048',stonecontact:'https://www.stonecontact.com/suppliers-192353/ftjstone-co'};
 var CONTACT={email:'ftjstone.co@outlook.com',phone:['+98 912 833 4048','+98 912 833 3858'],address:['FTJstone Factory','Mahmoudabad Industrial Zone','Between Streets 42nd and 43rd','Isfahan, Iran']};
 var CAT_COUNT={marble:40,travertine:40,onyx:40,limestone:40,mosaic:40,washbasin:40,slabs:40,stair:40};
 /* Details shown when a photo is opened. CAT_INFO = text for every photo of a stone; ITEM_INFO = extra/own text for one code (a spec with the same name replaces the stone's). Empty values are hidden. */
@@ -2603,7 +2603,7 @@ var ITEM_INFO={
  MO0010:{name:'Neyzar Limestone',specs:[['Material','Limestone'],['Finish','Tumbled']]},
  MO0011:{name:'Cream Travertine',specs:[['Material','Travertine'],['Finish','Tumbled'],['Size','mini.F.P']]},
  MO0012:{name:'White Crystalian Marble',specs:[['Material','Marble'],['Finish','Tumbled'],['Size',''],['Pattern','Hexagonal']]},
- MO0013:{name:'Silver Travertine',specs:[['Material','Travertine'],['Finish','Tumbled'],['Size','mini.F.P']]},
+ MO0013:{name:'Dark Silver Travertine',specs:[['Material','Travertine'],['Finish','Tumbled'],['Size','mini.F.P']]},
  MO0014:{name:'New Butticino Marble',specs:[['Material','Marble'],['Finish','Honed'],['Pattern','Fish scale']]},
  MO0015:{name:'Pietra Gray Marble',specs:[['Material','Marble'],['Finish','Polished'],['Pattern','Fish scale']]},
  MO0016:{name:'Pietra Gray Marble',specs:[['Material','Marble'],['Finish','Honed']]},
@@ -2616,6 +2616,12 @@ var ITEM_INFO={
  MO0023:{name:'Pietra Gray Marble',specs:[['Material','Marble'],['Finish','Polished'],['Size','2.5\u00d72.5 cm']]},
  MO0024:{name:'Pietra Gray Marble',specs:[['Material','Marble'],['Finish','Tumbled'],['Size','2.5\u00d72.5 cm']]},
  MO0025:{name:'White Crystalian Marble',specs:[['Material','Marble'],['Finish','Honed'],['Size','mini.F.P']]},
+ MO0026:{name:'Silver Travertine Tumbled',specs:[['Material','Travertine'],['Finish','Tumbled'],['Size','mini.F.P']]},
+ MO0027:{name:'Crystalian Laybid Marble Tumbled',specs:[['Material','Marble'],['Finish','Tumbled'],['Size','mini.F.P']]},
+ MO0028:{name:'Black Nero Marble Tumbled',specs:[['Material','Marble'],['Finish','Tumbled'],['Size','mini.F.P']]},
+ MO0029:{name:'Neyzar Limestone Tumbled',specs:[['Material','Limestone'],['Finish','Tumbled'],['Size','mini.F.P']]},
+ MO0030:{name:'Light Silver Travertine Tumbled',specs:[['Material','Travertine'],['Finish','Tumbled'],['Size','5\u00d75 cm']]},
+ MO0031:{name:'Crystalian Laybid Marble Tumbled',specs:[['Material','Marble'],['Finish','Tumbled'],['Pattern','Brick']]},
  SL0001:{name:'Rainbow Onyx',specs:[['Material','Onyx'],['Thickness','2 cm'],['Finishes','Polished, Honed'],['Size','By order']]},
  SL0002:{name:'Chocolate Onyx',specs:[['Material','Onyx'],['Thickness','2 cm'],['Finishes','Polished, Honed'],['Size','By order']]},
  SL0003:{name:'Black Nero Marble',specs:[['Material','Marble'],['Thickness','2 cm'],['Finishes','Polished, Honed'],['Size','By order']]},
@@ -4557,6 +4563,33 @@ new MutationObserver(function(){
  fit();
 }).observe(p,{attributes:true,attributeFilter:['class']});
 document.addEventListener('focusin',function(e){if(e.target.id==='aiIn'){setTimeout(fit,300);setTimeout(fit,700)}});
+})();
+</script>
+<style>
+.pc-bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:22px}
+.pc-bar a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid rgba(255,255,255,.18);border-radius:99px;color:#f2eee6;text-decoration:none;font:600 .85rem var(--body)}
+.pc-bar a:first-child{grid-column:1/-1;background:#1faa53;border-color:#1faa53;color:#fff;font-size:.95rem}
+.pc-bar{grid-template-columns:1fr 1fr}
+</style>
+<script>
+/* contact buttons under every product; WhatsApp opens with that product's details */
+(function(){
+var lb=document.getElementById('lb');if(!lb)return;
+var inf=lb.querySelector('.inf'),dl=inf.querySelector('dl'),img=lb.querySelector('.pic img');
+var num=String((window.SOCIAL&&window.SOCIAL.whatsapp)||'989128334048').replace(/\D/g,'');
+var bar=document.createElement('div');bar.className='pc-bar';
+bar.innerHTML='<a data-w target="_blank" rel="noopener">Ask on WhatsApp</a><a href="https://instagram.com/farzanehtejarat.co" target="_blank" rel="noopener">Instagram</a><a href="tel:+989128334048">Call us</a>';
+inf.appendChild(bar);var wa=bar.querySelector('[data-w]');
+function update(){
+ var code=inf.querySelector('small').textContent.split('\u00b7')[0].trim();
+ var t=['Hello, I am interested in this stone:','Code: '+code,'Name: '+inf.querySelector('h3').textContent];
+ var k=dl.querySelectorAll('dt'),v=dl.querySelectorAll('dd');
+ for(var i=0;i<k.length;i++)t.push(k[i].textContent+': '+v[i].textContent);
+ t.push('Photo: '+img.src);
+ wa.href='https://wa.me/'+num+'?text='+encodeURIComponent(t.join('\n'));
+}
+new MutationObserver(update).observe(dl,{childList:true});
+wa.addEventListener('click',update);
 })();
 </script>
 </body>
